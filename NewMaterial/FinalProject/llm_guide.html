@@ -35,7 +35,7 @@
 <p class="nav"><a href="../../index.html#schedule">&larr; Back to the schedule</a></p>
 <h1>Using an LLM to Adapt Your Project Website</h1>
 
-<p>Your final project website starts from the <a href="https://github.com/natrask/engr1050-project-template">course project template</a>. You can see the finished example, &ldquo;Team Hover&rdquo;, at <a href="https://natrask.github.io/engr1050-project-template/">natrask.github.io/engr1050-project-template</a>. It's built from the helicopter labs and shows the level of polish we're looking for. This page explains how to use a <strong>free</strong> AI model (ChatGPT, Gemini, Copilot, Claude, or similar) to turn that example into your own site, one small change at a time.</p>
+<p>Your final project website starts from the <a href="https://github.com/natrask/engr1050-project-template">course project template</a>. You can see the finished example, &ldquo;Team Hover&rdquo;, at <a href="https://natrask.github.io/engr1050-project-template/">natrask.github.io/engr1050-project-template</a>. It's built from the helicopter labs and is deliberately bare: three short pages of plain HTML with text, photos, and a video, easy to read and copy from. This page explains how to use a <strong>free</strong> AI model (ChatGPT, Gemini, Copilot, Claude, or similar) to turn that example into your own site, one small change at a time.</p>
 
 <p>If you haven't made your copy of the template yet, start with Part 4 of the <a href="../Lecture22/github_setup.html">GitHub setup guide</a>. Grading is described in the <a href="rubric.html">final project rubric</a>.</p>
 
@@ -60,15 +60,15 @@
 <table>
 <thead><tr><th>File</th><th>What's in it</th><th>Edit it to&hellip;</th></tr></thead>
 <tbody>
-<tr><td><code>index.html</code></td><td>Page 1, overview</td><td>Change your title, pitch, photo, the two summary bullets, specs, and team</td></tr>
-<tr><td><code>components.html</code></td><td>Page 2, one <code>&lt;article class="component"&gt;</code> per component</td><td>Add, remove, or rewrite components</td></tr>
-<tr><td><code>demo.html</code></td><td>Page 3, final demo</td><td>Add your video, description, build steps, results</td></tr>
-<tr><td><code>style.css</code></td><td>Every color, font, and layout rule. The <strong>THEME</strong> block at the top controls the look.</td><td>Restyle the whole site</td></tr>
-<tr><td><code>media/</code>, <code>code/</code></td><td>Your photos, videos, and code files</td><td>Upload yours; delete the examples you don't use</td></tr>
+<tr><td><code>index.html</code></td><td>Page 1, overview</td><td>Change the title, the one-sentence description, the two bullets, and the photo</td></tr>
+<tr><td><code>components.html</code></td><td>Page 2, a heading, a paragraph, and photos for each component</td><td>Add, remove, or rewrite components</td></tr>
+<tr><td><code>demo.html</code></td><td>Page 3, final demo</td><td>Describe your demo and add your video</td></tr>
+<tr><td><code>style.css</code></td><td>Two short rules: the font and the page width</td><td>Change the look of the whole site</td></tr>
+<tr><td><code>media/</code></td><td>Your photos and videos</td><td>Upload yours; delete the examples you don't use</td></tr>
 </tbody>
 </table>
 
-<p>Each page is divided into sections with a comment above each one, such as <code>&lt;!-- ===== Project summary ... ===== --&gt;</code>. Places you must change are marked <code>EDIT</code>, and values still to measure are marked <code>TODO</code>.</p>
+<p>Each page is short enough to read top to bottom. A comment above the first photo and above the video says how to add your own.</p>
 
 <h2>The workflow that works with free models</h2>
 
@@ -76,7 +76,7 @@
 
 <ol class="steps">
 <li><strong>Pick one change.</strong> For example: &ldquo;fill in our goal bullet&rdquo; or &ldquo;add a component for our ultrasonic sensor.&rdquo;</li>
-<li><strong>Copy just that section</strong> from the file, from its <code>&lt;!-- ===== ... --&gt;</code> comment to the closing <code>&lt;/section&gt;</code> or <code>&lt;/article&gt;</code>. Open the file on GitHub, click the pencil icon, and select it.</li>
+<li><strong>Copy just that part</strong> of the page, for example one component's heading, paragraph, and photos. Open the file on GitHub, click the pencil icon, and select it. The pages are short, so pasting a whole page is fine too.</li>
 <li><strong>Paste it into the chat</strong> with one of the prompts below.</li>
 <li><strong>Paste the answer back</strong> over the old section, and click <span class="ui">Commit changes</span>.</li>
 <li><strong>Check the live site</strong> after a minute or two, refreshing with <code>Ctrl+Shift+R</code> (<code>Cmd+Shift+R</code> on a Mac). If it broke, go back to the previous commit (see <a href="#broke">Something broke</a>) and try again.</li>
@@ -91,12 +91,13 @@
 <pre class="prompt"><code>I'm a first-year engineering student building a website for my class project.
 The site is plain HTML and CSS (no frameworks, no JavaScript, no build tools),
 hosted on GitHub Pages. It has three pages: index.html (overview),
-components.html (one section per component), and demo.html (final demo),
-plus one stylesheet, style.css. I will paste one section at a time.
+components.html (a heading, a paragraph, and photos for each component), and
+demo.html (final demo), plus a short stylesheet, style.css. I will paste one
+page or part of a page at a time.
 
 When you change something:
-- keep the existing class names and HTML structure so the stylesheet still works
-- give me back the complete section you changed, with no "..." or "rest unchanged"
+- keep the HTML as simple as what I paste
+- give me back the complete part you changed, with no "..." or "rest unchanged"
 - don't add JavaScript, frameworks, or new files unless I ask
 - tell me in one or two sentences what you changed</code></pre>
 
@@ -105,8 +106,8 @@ When you change something:
 <p>Replace the parts in [square brackets]. Paste your section where it says [paste section].</p>
 
 <h3>Write your overview</h3>
-<pre class="prompt"><code>Here is the project summary section from index.html:
-[paste section]
+<pre class="prompt"><code>Here are the two bullets from index.html:
+[paste the &lt;ul&gt; ... &lt;/ul&gt;]
 
 Rewrite the two bullets for our project. Keep exactly two bullets, one or two
 sentences each. Be honest: if something didn't work, say so plainly.
@@ -117,41 +118,35 @@ Our notes:
 
 <h3>Add or rewrite a component</h3>
 <pre class="prompt"><code>Here is one component from components.html:
-[paste one whole &lt;article class="component"&gt; ... &lt;/article&gt;]
+[paste its &lt;h2&gt;, &lt;p&gt;, and &lt;img&gt; lines]
 
-Make a new one with exactly the same structure for this component:
+Make a new one in exactly the same style for this component:
 - Name: [e.g. ultrasonic distance sensor]
-- What it does in our project: [...]
-- Wiring: [e.g. VCC to 3V3, GND to GND, TRIG to GP2, ECHO to GP3]
-- How we tested it: [...]
+- What it does in our project, and how we tested it: [...]
 - Photos, in order: media/[file].jpg shows [...]; media/[file].jpg shows [...]
-- Video: media/[file].mp4 shows [...]
-- Code file: code/[file].py. Leave the code block empty; I'll paste the code myself.
-Use a new id, number it [05], and also give me the new row for the table at
-the top of the page.</code></pre>
+- Video: media/[file].mp4 shows [...]</code></pre>
 
 <h3>Put your code on the page</h3>
 <p>Inside <code>&lt;pre&gt;&lt;code&gt;</code>, the characters <code>&lt;</code>, <code>&gt;</code>, and <code>&amp;</code> have to be written as <code>&amp;lt;</code>, <code>&amp;gt;</code>, and <code>&amp;amp;</code>, or the browser treats your code as HTML and parts of it disappear. A model can do this reliably:</p>
-<pre class="prompt"><code>Convert this Python code so it can go inside &lt;pre&gt;&lt;code class="language-python"&gt;
-in an HTML file. Replace &lt; with &amp;lt;, &gt; with &amp;gt;, and &amp; with &amp;amp;.
+<pre class="prompt"><code>Convert this Python code so it can go inside &lt;pre&gt;&lt;code&gt; in an HTML file.
+Replace &lt; with &amp;lt;, &gt; with &amp;gt;, and &amp; with &amp;amp;.
 Change nothing else: not the spacing, not the comments.
 [paste your code]</code></pre>
-<p>Also upload the same file to <code>code/</code> so the download link works.</p>
+<p>To let visitors download the file instead, upload it to your repository and link to it, for example <code>&lt;a href="hover.py"&gt;hover.py&lt;/a&gt;</code>.</p>
 
 <h3>Add a video (no model needed)</h3>
-<p>Each video placeholder has a comment just above it with the line to use. For a file you uploaded to <code>media/</code>, replace the whole <code>&lt;div class="video-slot"&gt;</code> block with:</p>
-<pre><code>&lt;div class="video"&gt;&lt;video controls playsinline preload="metadata" src="media/your-video.mp4"&gt;&lt;/video&gt;&lt;/div&gt;</code></pre>
-<p>For a video on YouTube (set it to <span class="ui">Unlisted</span> if you don't want it in search results), click <span class="ui">Share</span> &rarr; <span class="ui">Embed</span>, copy the <code>&lt;iframe ...&gt;</code>, and put it inside <code>&lt;div class="video"&gt; ... &lt;/div&gt;</code> the same way.</p>
+<p>The final demo page has the line to copy, with a comment above it. For a file you uploaded to <code>media/</code>:</p>
+<pre><code>&lt;video src="media/your-video.mp4" controls width="560"&gt;&lt;/video&gt;</code></pre>
+<p>For a video on YouTube (set it to <span class="ui">Unlisted</span> if you don't want it in search results), click <span class="ui">Share</span> &rarr; <span class="ui">Embed</span>, copy the <code>&lt;iframe ...&gt;</code>, and paste it where the video should go.</p>
 
 <h3>Change the colors and fonts</h3>
-<p>Everything reads from the THEME block at the top of <code>style.css</code>, so you only need to paste those lines (from <code>/* ---------- THEME (light)</code> to the end of the dark block):</p>
-<pre class="prompt"><code>Here is the THEME section of my style.css. It has a light block and a dark
-block that is used when the visitor's device is in dark mode:
-[paste the two :root blocks]
+<p><code>style.css</code> is two short rules, so paste the whole file:</p>
+<pre class="prompt"><code>Here is my whole style.css:
+[paste style.css]
 
-Change the palette to [e.g. deep green with a warm yellow accent].
-Keep every variable name the same, keep text easy to read against its
-background in both blocks, and return both blocks complete.</code></pre>
+Change it to [e.g. a dark background with light text and a serif font for
+headings]. Keep text easy to read against its background, and return the
+complete file.</code></pre>
 
 <h3 id="restyle">Restyle the site after one you like</h3>
 <pre class="prompt"><code>Our site is live at [your github.io link], and its code is at [your repository link].
@@ -161,7 +156,7 @@ the full-width photos, the muted colors].
 Explain which changes to our style.css would give a similar general feel, then
 give me the CSS. Don't copy anything from that site: no logos, images, text,
 fonts that need a license, or code. Build the look from our own CSS.</code></pre>
-<p>If the model says it can't open links, paste your THEME block instead. Then describe the site in words, or attach a screenshot of it if your model accepts images (many free ones do).</p>
+<p>If the model says it can't open links, paste your <code>style.css</code> instead. Then describe the site in words, or attach a screenshot of it if your model accepts images (many free ones do).</p>
 
 <h3 id="broke">Something broke</h3>
 <pre class="prompt"><code>After I [what you changed], [what went wrong, e.g. the photo doesn't show /
@@ -172,7 +167,7 @@ What's wrong? Show me the corrected section.</code></pre>
 <p>Check these first, since they cause most problems:</p>
 <ul>
 <li><strong>File names are case sensitive.</strong> <code>Demo.MP4</code> and <code>demo.mp4</code> are different files online, even if they work on your laptop.</li>
-<li><strong>A tag was left open.</strong> Every <code>&lt;section&gt;</code>, <code>&lt;div&gt;</code>, or <code>&lt;article&gt;</code> needs its closing tag. A missing one usually breaks everything after it.</li>
+<li><strong>A tag was left open.</strong> Every <code>&lt;ul&gt;</code>, <code>&lt;a&gt;</code>, or <code>&lt;video&gt;</code> needs its closing tag. A missing one usually breaks everything after it.</li>
 <li><strong>The site hasn't updated yet.</strong> Wait a minute, then hard-refresh.</li>
 <li><strong>To undo a bad change:</strong> open the file on GitHub, click <span class="ui">History</span>, open the last good version, copy its contents, and commit them back over the broken file.</li>
 </ul>
@@ -194,8 +189,8 @@ written HTML or CSS:
 <h2 id="portfolio">Grow it into a portfolio</h2>
 <p>This site is set up as one project, and you can keep adding to it as you build more.</p>
 <ol class="steps">
-<li><strong>Make a home page for yourself.</strong> A repository named exactly <code>yourusername.github.io</code> becomes your personal site at <code>https://yourusername.github.io/</code>. Copy this template into it and turn <code>index.html</code> into a short &ldquo;about me&rdquo; page with a grid of project cards (the <code>.cards</code> style on the example's overview page works well for this).</li>
-<li><strong>Give each future project its own repository,</strong> made from this template the same way, and link each one from a card on your home page.</li>
+<li><strong>Make a home page for yourself.</strong> A repository named exactly <code>yourusername.github.io</code> becomes your personal site at <code>https://yourusername.github.io/</code>. Copy this template into it and turn <code>index.html</code> into a short &ldquo;about me&rdquo; page with a link to each project.</li>
+<li><strong>Give each future project its own repository,</strong> made from this template the same way, and link each one from your home page.</li>
 <li><strong>Keep it honest and current.</strong> A project with a clear video and a candid &ldquo;what we'd do next&rdquo; section is more convincing to an internship recruiter than a long list of claims. Put the link on your resume and LinkedIn.</li>
 </ol>
 <p>If you built the ENGR 1050 site as a group, ask your teammates before copying it into a personal portfolio, and say it was a team project.</p>
@@ -206,7 +201,7 @@ written HTML or CSS:
 <li>The overview has the two bullets: your goal, and what you achieved.</li>
 <li>Every component has a description, and photos or video showing it working.</li>
 <li>The final demo page says what the demo should do and shows it doing it, or documents how far you got.</li>
-<li>No <code>EDIT</code>, <code>TODO</code>, &ldquo;Team Hover&rdquo;, or example photos are left over.</li>
+<li>No &ldquo;Team Hover&rdquo; text or example photos and video are left over.</li>
 <li>Nothing identifies you that you don't want public.</li>
 </ul>
 <p>Then submit your live <code>github.io</code> link as described in the <a href="rubric.html">rubric</a>.</p>
